@@ -21,7 +21,7 @@
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); }
     });
-    window.matchMedia('(min-width: 801px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+    window.matchMedia('(min-width: 851px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
   }
 
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
@@ -98,7 +98,7 @@
   select('#cookie-accept')?.addEventListener('click', closeCookies);
   cookieSettings?.addEventListener('click', () => { openCookies(); select('#cookie-accept')?.focus(); });
   const mobileInstall = select('.mobile-install');
-  const hero = select('.hero');
+  const hero = select('.hero-scene');
   const download = select('#download');
   if (mobileInstall && hero && download && 'IntersectionObserver' in window) {
     let heroVisible = true;
@@ -114,4 +114,107 @@
     observer.observe(hero);
     observer.observe(download);
   }
+})();
+
+/* The motion system follows one idea: a living greenhouse. */
+(() => {
+  'use strict';
+  const scene = document.querySelector('.hero-scene');
+  const bot = document.querySelector('.hero-bot');
+  const canvas = document.querySelector('.pollen');
+  const toggle = document.querySelector('#motion-control');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let manualOff = false;
+  try { manualOff = localStorage.getItem('agronom-motion') === 'off'; } catch (_) {}
+  let off = preference.matches || manualOff;
+  const updateMotion = () => {
+    off = preference.matches || manualOff;
+    document.body.classList.toggle('no-motion', off);
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(off));
+      toggle.setAttribute('aria-label', off ? 'Включить анимацию' : 'Отключить анимацию');
+      toggle.querySelector('span').textContent = off ? 'Включить движение' : 'Без анимации';
+    }
+    if (off && bot) {
+      bot.style.removeProperty('--bot-x'); bot.style.removeProperty('--bot-y'); bot.style.removeProperty('--bot-r');
+    }
+    syncCanvas();
+  };
+  let inView = true;
+  let frame = 0;
+  let width = 0, height = 0, previousTime = 0;
+  const ctx = canvas?.getContext('2d');
+  const motes = Array.from({length: matchMedia('(max-width: 600px)').matches ? 12 : 25}, () => ({
+    x: Math.random(), y: Math.random(), size: .5 + Math.random() * 1.6,
+    speed: .006 + Math.random() * .012, phase: Math.random() * Math.PI * 2
+  }));
+  function resize() {
+    if (!canvas || !scene || !ctx) return;
+    width = scene.clientWidth; height = scene.clientHeight;
+    const scale = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = width * scale; canvas.height = height * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  }
+  function draw(time) {
+    if (!ctx || !width) return;
+    const dt = Math.min((time - previousTime) / 1000, .05); previousTime = time;
+    ctx.clearRect(0, 0, width, height);
+    motes.forEach(mote => {
+      mote.y -= dt * mote.speed;
+      if (mote.y < -.02) { mote.y = 1.02; mote.x = Math.random(); }
+      const x = mote.x * width + Math.sin(time / 5000 + mote.phase) * 18;
+      const alpha = .12 + .2 * (Math.sin(time / 3500 + mote.phase) + 1) / 2;
+      ctx.fillStyle = `rgba(218,237,157,${alpha})`;
+      ctx.beginPath(); ctx.arc(x, mote.y * height, mote.size, 0, Math.PI * 2); ctx.fill();
+    });
+    frame = requestAnimationFrame(draw);
+  }
+  function syncCanvas() {
+    cancelAnimationFrame(frame); frame = 0;
+    if (ctx && !off && inView && !document.hidden) { previousTime = performance.now(); frame = requestAnimationFrame(draw); }
+    else if (ctx) ctx.clearRect(0, 0, width, height);
+  }
+  if (scene && ctx) {
+    resize();
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(scene);
+    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { inView = entries[0].isIntersecting; syncCanvas(); }).observe(scene);
+    document.addEventListener('visibilitychange', syncCanvas);
+  }
+  toggle?.addEventListener('click', () => {
+    manualOff = !manualOff;
+    try { localStorage.setItem('agronom-motion', manualOff ? 'off' : 'on'); } catch (_) {}
+    updateMotion();
+  });
+  preference.addEventListener('change', updateMotion);
+  updateMotion();
+  if (bot && scene && matchMedia('(pointer: fine)').matches) {
+    scene.addEventListener('pointermove', event => {
+      if (off) return;
+      const rect = scene.getBoundingClientRect();
+      const x = event.clientX / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      bot.style.setProperty('--bot-x', `${x * 9}px`);
+      bot.style.setProperty('--bot-y', `${y * 7}px`);
+      bot.style.setProperty('--bot-r', `${x * 1.6}deg`);
+    }, {passive: true});
+    scene.addEventListener('pointerleave', () => {
+      bot.style.setProperty('--bot-x', '0px'); bot.style.setProperty('--bot-y', '0px'); bot.style.setProperty('--bot-r', '0deg');
+    });
+  }
+  const images = document.querySelectorAll('.example-scene, .article-preview img, .garden-story');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-seen'); observer.unobserve(entry.target); }
+    }), {threshold: .12});
+    images.forEach(image => { image.classList.add('image-awake'); observer.observe(image); });
+  }
+  let scrolling = false;
+  const header = document.querySelector('.site-header');
+  const progress = () => {
+    const available = document.documentElement.scrollHeight - innerHeight;
+    header?.style.setProperty('--read-progress', `${available > 0 ? Math.min(scrollY / available * 100, 100) : 0}%`);
+    header?.classList.toggle('scrolled', scrollY > 50); scrolling = false;
+  };
+  addEventListener('scroll', () => { if (!scrolling) { scrolling = true; requestAnimationFrame(progress); } }, {passive: true});
+  progress();
 })();
