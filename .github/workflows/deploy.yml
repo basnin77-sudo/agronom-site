@@ -59,8 +59,8 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
-          excluded_dirs = {'.git','.github','__pycache__','.venv','node_modules'}
-          excluded_files = {'README.md','README_RU.txt','README_UPDATE.txt','FILES_SHA256.txt','configure_domain.py','.gitignore'}
+          excluded_dirs = {'.git','.github','.openai','.impeccable','.preview','__pycache__','.venv','node_modules'}
+          excluded_files = {'README.md','README_RU.txt','README_UPDATE.txt','FILES_SHA256.txt','configure_domain.py','.gitignore','PRODUCT.md','DESIGN.md'}
           files = []
           for p in Path('.').rglob('*'):
               if not p.is_file() or any(x in excluded_dirs for x in p.parts) or p.name in excluded_files or p.name.startswith('.'):
