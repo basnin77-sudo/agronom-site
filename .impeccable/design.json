@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Агроном рядом",
+  "extensions": {
+    "colorMeta": {
+      "forest": {
+        "role": "primary",
+        "displayName": "Лесная зелень"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Зелёные чернила"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Садовая бумага"
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Терракота"
+      },
+      "accent-hover": {
+        "role": "secondary",
+        "displayName": "Тёмная терракота"
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Липовый"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Белый"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Приглушённая зелень"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Садовая граница"
+      },
+      "sage": {
+        "role": "neutral",
+        "displayName": "Шалфей"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Крупный заголовок",
+        "purpose": "Hero главной; мобильные размеры заданы медиазапросами."
+      },
+      "body": {
+        "displayName": "Основной текст",
+        "purpose": "Текст главной; справочник использует 17px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "film",
+        "value": "0 20px 50px #193f3120",
+        "purpose": "Only portrait film frame."
+      },
+      {
+        "name": "cookie",
+        "value": "0 10px 60px #102e3033",
+        "purpose": "Floating cookie notice."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-background",
+        "value": "background .18s ease-out",
+        "purpose": "Button hover; disabled for reduced motion."
+      },
+      {
+        "name": "scroll",
+        "value": "auto",
+        "purpose": "All anchor scrolling; no smooth scrolling."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1450px"
+      },
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "tablet",
+        "value": "800px"
+      },
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "narrow",
+        "value": "359px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Implemented button variant; minimum height 56px.",
+      "html": "<button class=\"ds-button-primary\">Установить бесплатно</button>",
+      "css": ".ds-button-primary{font-family:Golos,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:15px 25px;border:0;border-radius:8px;background:var(--forest,#173e30);color:var(--white,#fff);font-size:16px;line-height:1.4;font-weight:600;cursor:pointer;transition:background .18s ease-out}.ds-button-primary:hover{background:#275640}.ds-button-primary:focus-visible{outline:3px solid var(--accent,#a8442d);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "Install button",
+      "kind": "button",
+      "refersTo": "button-install",
+      "description": "Implemented button variant; minimum height 56px.",
+      "html": "<button class=\"ds-button-install\">Установить бесплатно</button>",
+      "css": ".ds-button-install{font-family:Golos,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:15px 25px;border:0;border-radius:8px;background:var(--accent,#a8442d);color:var(--white,#fff);font-size:16px;line-height:1.4;font-weight:600;cursor:pointer;transition:background .18s ease-out}.ds-button-install:hover{background:#87341f}.ds-button-install:focus-visible{outline:3px solid var(--accent,#a8442d);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-button-install{transition:none}}"
+    },
+    {
+      "name": "Light button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Implemented button variant; minimum height 56px.",
+      "html": "<button class=\"ds-button-light\">Установить бесплатно</button>",
+      "css": ".ds-button-light{font-family:Golos,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:15px 25px;border:0;border-radius:8px;background:var(--lime,#d9ecb2);color:var(--ink,#193f31);font-size:16px;line-height:1.4;font-weight:600;cursor:pointer;transition:background .18s ease-out}.ds-button-light:hover{background:#c9e39b}.ds-button-light:focus-visible{outline:3px solid var(--accent,#a8442d);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-button-light{transition:none}}"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Home search field; submit action opens the existing catalogue.",
+      "html": "<form class=\"ds-search\" action=\"spravochnik/\"><label for=\"ds-q\">Что происходит с растением?</label><input id=\"ds-q\" name=\"q\" type=\"search\" placeholder=\"Пятна на листьях\"><button>Найти</button></form>",
+      "css": ".ds-search{font-family:Golos,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:12px;padding:9px 10px 9px 22px;border:1px solid #9bae94;border-radius:12px;background:var(--paper,#f8f9f4);color:var(--ink,#193f31)}.ds-search label{width:100%;font-size:14px}.ds-search input{font:inherit;min-width:0;flex:1;background:transparent;border:0;min-height:46px;color:inherit}.ds-search button{font:inherit;background:var(--forest,#173e30);color:white;border:0;border-radius:8px;padding:12px 30px;cursor:pointer}.ds-search button:hover{background:#275640}.ds-search input:focus-visible{outline:3px solid var(--accent,#a8442d);outline-offset:5px}.ds-search button:focus-visible{outline:3px solid var(--accent,#a8442d);outline-offset:5px}"
+    },
+    {
+      "name": "Topic link",
+      "kind": "chip",
+      "refersTo": "topic-chip",
+      "description": "Link to a topic query; no selected state.",
+      "html": "<a class=\"ds-topic\" href=\"spravochnik/?q=томат\">Томаты</a>",
+      "css": ".ds-topic{font-family:Golos,system-ui,sans-serif;display:inline-block;color:var(--ink,#193f31);border:1px solid var(--line,#d5ded2);border-radius:30px;padding:7px 16px;font-size:13px;text-decoration:none}.ds-topic:hover{background:var(--sage,#eaf0e4);border-color:#9bae94}.ds-topic:focus-visible{outline:3px solid var(--accent,#a8442d);outline-offset:5px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Desktop text navigation.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Разделы\"><a href=\"#possibilities\">Возможности</a><a href=\"#knowledge\">Справочник</a><a href=\"#questions\">Вопросы</a></nav>",
+      "css": ".ds-nav{font-family:Golos,system-ui,sans-serif;display:flex;gap:32px;flex-wrap:wrap;color:var(--ink,#193f31)}.ds-nav a{color:inherit;text-decoration:none;font-size:14px;font-weight:500}.ds-nav a:hover{text-decoration:underline}.ds-nav a:focus-visible{outline:3px solid var(--accent,#a8442d);outline-offset:5px}"
+    },
+    {
+      "name": "Reading card",
+      "kind": "card",
+      "description": "Existing knowledge-base content container.",
+      "html": "<article class=\"ds-reading\"><p>Сверьте признаки со справочником и состоянием растения.</p></article>",
+      "css": ".ds-reading{font-family:Golos,system-ui,sans-serif;color:var(--ink,#193f31);background:white;border:1px solid var(--line,#d5ded2);border-radius:14px;padding:20px 24px;font-size:17px;line-height:1.8}.ds-reading p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Живая консультация",
+    "overview": "Светлая бумага, уверенный зелёный текст и спокойная редакционная иерархия. Реальные материалы и ясные действия важнее декоративных эффектов. Главная получила новый визуальный мир; справочник сохраняет адреса и получает согласованную типографику.",
+    "keyCharacteristics": [
+      "Локальный Golos",
+      "Светлые поверхности и лесная зелень",
+      "Терракотовое действие",
+      "Честно подписанные примеры"
+    ],
+    "rules": [
+      {
+        "name": "Правило контекста",
+        "body": "Птицеводческий справочник сохраняет существующую тёплую палитру.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Сохранять фокус и доступность без JavaScript.",
+      "Использовать реальные фотографии и подписывать примеры.",
+      "Сохранять источники и публичные URL."
+    ],
+    "donts": [
+      "Не выдавать рекламу за интерфейс приложения.",
+      "Не придумывать отзывы, статистику и возможности.",
+      "Не добавлять автозапуск или декоративную анимацию."
+    ]
+  }
+}
