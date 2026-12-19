@@ -54,27 +54,86 @@
   const video = select('#basya-video');
   const play = select('#film-play');
   const status = select('#video-status');
-  if (video && play) {
+  const films = select('.film-list');
+  const header = select('.site-header');
+  const mobileInstall = select('.mobile-install');
+  if (video && play && status && films) {
+    let current = films.querySelector('[aria-current]');
+    const filmName = play.querySelector('.film-name');
+    const frame = video.closest('.film-frame');
     play.hidden = false;
-    const resetPlay = () => { play.hidden = false; play.disabled = false; };
-    play.addEventListener('click', async () => {
+
+    function updatePlayback() {
+      const playing = !video.paused && !video.ended && !video.error;
+      films.classList.toggle('is-playing', playing);
+      frame.classList.toggle('is-playing', playing);
+      const action = playing ? 'Приостановить' : 'Смотреть';
+      current.setAttribute('aria-label', `${action} «${filmName.textContent}», 30 секунд`);
+      play.disabled = false;
+      status.textContent = '';
+    }
+
+    async function startFilm() {
+      const selected = current;
       play.disabled = true;
-      if (status) status.textContent = 'Загружаем ролик…';
+      status.textContent = 'Загружаем ролик…';
+      if (video.error) video.load();
       try {
         await video.play();
-        play.hidden = true;
-        if (status) status.textContent = '';
-        video.focus();
-      } catch (_) {
-        resetPlay();
-        if (status) status.textContent = 'Не удалось запустить ролик. Попробуйте ещё раз или воспользуйтесь управлением видео.';
+      } catch (error) {
+        // A quick change of film or a manual pause cancels the previous play request.
+        if (current !== selected || error.name === 'AbortError' || video.error) return;
+        updatePlayback();
+        play.hidden = false;
+        status.textContent = 'Нажмите кнопку воспроизведения на видео, чтобы запустить ролик.';
       }
+    }
+
+    play.addEventListener('click', () => {
+      video.focus({ preventScroll: true });
+      startFilm();
     });
-    video.addEventListener('playing', () => { play.hidden = true; play.disabled = false; if (status) status.textContent = ''; });
-    video.addEventListener('ended', resetPlay);
+    films.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (link === current && !video.paused) {
+          video.pause();
+          return;
+        }
+        if (link !== current) {
+          video.pause();
+          current.removeAttribute('aria-current');
+          current.removeAttribute('aria-label');
+          current = link;
+          current.setAttribute('aria-current', 'true');
+          filmName.textContent = link.querySelector('.film-title').textContent;
+          video.setAttribute('aria-label', `Рекламный ролик «${filmName.textContent}», 30 секунд`);
+          video.poster = link.querySelector('img').src;
+          video.src = link.href;
+          video.querySelector('a').href = link.href;
+          play.hidden = false;
+        }
+        const bounds = frame.getBoundingClientRect();
+        if (bounds.top < header.offsetHeight || bounds.bottom > innerHeight - mobileInstall.offsetHeight) {
+          frame.scrollIntoView({ block: 'start' });
+        }
+        startFilm();
+      });
+    });
+    video.addEventListener('playing', () => {
+      play.hidden = true;
+      updatePlayback();
+    });
+    video.addEventListener('pause', updatePlayback);
+    video.addEventListener('ended', () => {
+      play.hidden = false;
+      updatePlayback();
+    });
     video.addEventListener('error', () => {
-      resetPlay();
-      if (status) status.textContent = 'Ролик сейчас недоступен. Возможности приложения описаны ниже.';
+      updatePlayback();
+      play.hidden = false;
+      status.textContent = 'Не удалось загрузить ролик. Попробуйте ещё раз или выберите другой.';
     });
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
@@ -97,7 +156,6 @@
   if (!choice) openCookies();
   select('#cookie-accept')?.addEventListener('click', closeCookies);
   cookieSettings?.addEventListener('click', () => { openCookies(); select('#cookie-accept')?.focus(); });
-  const mobileInstall = select('.mobile-install');
   const hero = select('.hero-scene');
   const download = select('#download');
   if (mobileInstall && hero && download && 'IntersectionObserver' in window) {
