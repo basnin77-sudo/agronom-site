@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Когда сеять на рассаду — калькулятор даты посева | Агроном рядом</title>
+<meta name="description" content="Рассчитайте срок посева томатов, перцев и других культур по дате высадки. Калькулятор учитывает возраст рассады и дни до всходов. Без регистрации.">
+<link rel="canonical" href="https://agronom-ryadom.ru/posev.html">
+<meta property="og:title" content="Когда сеять на рассаду? Калькулятор от Баси">
+<meta property="og:description" content="Проверьте, когда сеять семена для теплицы или открытой грядки.">
+<meta property="og:url" content="https://agronom-ryadom.ru/posev.html">
+<meta property="og:image" content="https://agronom-ryadom.ru/assets/basya-living-v6.webp">
+<meta property="og:type" content="website"><meta name="theme-color" content="#142f24">
+<link rel="icon" href="assets/agronom-favicon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Калькулятор сроков посева на рассаду","inLanguage":"ru","url":"https://agronom-ryadom.ru/posev.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}</script>
+<style>
+@font-face{font-family:Onest;src:url(assets/onest-400.woff2);font-display:swap}
+@font-face{font-family:Onest;src:url(assets/onest-600.woff2);font-weight:600 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#f8f6ec;color:#153628;font:18px/1.5 Onest,Arial,sans-serif}main,nav,footer{max-width:1070px;margin:auto;padding:0 5%}nav,footer,nav a{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,footer{justify-content:space-between;padding-block:24px}nav{border-bottom:1px solid #c7cdbc}nav a:first-child{font-weight:bold;text-decoration:none;letter-spacing:-.6px;font-size:21px}a{color:inherit;text-underline-offset:4px}nav a+a,footer{font-size:16px}
+h1,h2,p{margin:0 0 16px}h1{font:normal clamp(40px,6vw,72px)/1.04 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}header{margin:38px 0 26px;max-width:780px}header p{max-width:635px}small{display:block;color:#485e4e;font-size:16px}section{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d6dac7;background:white;border-radius:22px;overflow:hidden}form,aside{padding:clamp(20px,3vw,40px);min-width:0}aside{background:#142f24;color:white;display:flex;flex-direction:column;justify-content:center}aside p{color:#ebf1df}aside img{width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:center 36%;margin-bottom:20px}label{display:block;font-weight:600}input,button,.go{display:block;font:inherit;width:100%;border-radius:11px;padding:12px 14px;min-height:50px}input{min-width:0;max-width:100%;border:1px solid #89998a;color:#153628;background:#fafbf6;margin:6px 0 18px;font-size:20px}button,.go{cursor:pointer;background:#c7eb74;border:0;color:#153628;font-weight:600;text-align:center;text-decoration:none}button:hover,.go:hover{background:#dcf895}form small{margin-top:12px}output{color:#d8f393;display:block;font:normal clamp(36px,4vw,48px)/1.2 Georgia,serif;margin:3px 0 16px;overflow-wrap:anywhere}article{max-width:710px;margin:42px auto}h2{font-size:26px;line-height:1.2;margin-top:30px}.go{background:#163b2b;color:white;margin-top:24px}.go:hover{background:#28603f}footer{border-top:1px solid #c7cdbc}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e18530;outline-offset:3px}@media(max-width:740px){section{grid-template-columns:1fr}nav a:first-child{font-size:18px}nav a+a{font-size:14px}nav a{gap:6px}nav img{width:30px;height:30px}aside img{width:60px;height:60px}header{margin-top:24px}body{font-size:17px}}@media print{nav,footer,button,.go,aside img{display:none}aside,aside p,output{color:#142f24}section{display:block}}
+</style></head>
+<body><nav><a href="/"><img src="assets/agronom-logo.png" alt="" width="42" height="42">агроном рядом.</a><a href="spravochnik/">Справочник</a></nav>
+<main><header><h1>Когда сеять на рассаду?</h1><p>Выберите день, когда планируете высадить растения в теплицу или на грядку. Введите сроки для своего сорта, а Бася отсчитает дни назад.</p></header>
+<section aria-label="Калькулятор сроков посева">
+<form id="calc">
+<label for="plant">Дата высадки рассады</label><input id="plant" type="date" min="2000-01-01" max="2100-12-31" required>
+<label for="age">Возраст рассады от всходов, дней</label><input id="age" type="number" inputmode="numeric" min="1" max="365" value="55" required>
+<label for="wait">Сколько дней ждать всходов</label><input id="wait" type="number" inputmode="numeric" min="0" max="180" value="5" required>
+<button type="submit">Рассчитать дату посева</button><small>В полях приведён пример. Замените цифры своими.</small>
+</form>
+<aside><img alt="Бася" src="assets/basya-living-v6.webp"><div id="answer" tabindex="-1" aria-live="polite">
+<span id="label">Пример расчёта</span><output id="result" for="plant age wait">2 апреля</output><p id="detail">От 1 июня отсчитываем 60 дней назад.</p></div>
+<p>Проверьте погоду перед высадкой. Калькулятор не учитывает заморозки и температуру почвы.</p>
+<noscript>Для расчёта по своим данным включите JavaScript или воспользуйтесь формулой ниже.</noscript></aside></section>
+<article>
+<h2>Как посчитать срок посева томатов</h2>
+<p>Допустим, вы наметили высадку на 1 июня. По описанию вашего сорта нужен возраст 55 дней от всходов. На появление ростков вы отвели ещё 5 дней. Всего получается 60 дней, поэтому ориентир для посева — 2 апреля.</p>
+<p>Если в теплицу вы планируете высадить ту же рассаду 20 мая, посев сдвинется на 21 марта. Так можно отдельно рассчитать сроки для двух грядок.</p>
+<h2>Какие цифры брать с пакетика семян</h2>
+<p>Ищите возраст рассады к моменту высадки. Дни до созревания плодов для этого расчёта не подходят. Если указан весь срок от посева до высадки, введите его во второе поле, а в третьем поставьте ноль.</p>
+<p>Если рекомендован возраст от 50 до 60 дней, посчитайте обе даты. При высадке 1 июня и пяти днях на всходы получится промежуток с 28 марта по 7 апреля.</p>
+<h2>Что записать после посева</h2>
+<p>Сохраните название сорта и даты посева, первых всходов и высадки. В следующем году вы сможете учесть, сколько дней понадобилось семенам именно на вашем подоконнике.</p>
+<p>В приложении «Агроном рядом» эти даты можно отметить в дневнике сезона и добавить фотографии растений.</p>
+<a class="go" href="https://www.rustore.ru/catalog/app/ru.dsfinance.agronom">Открыть «Агроном рядом» в RuStore</a>
+<p><small>Для телефонов Android с системой ARM64</small></p>
+<p><small>Подробнее о методе обратного отсчёта — <a href="https://extension.psu.edu/programs/master-gardener/counties/adams/news/starting-seeds" lang="en">Penn State Extension, Starting Seeds</a> (на английском).</small></p>
+</article></main>
+<footer><a href="/">Агроном рядом</a><a href="spravochnik/?q=томат">О томатах</a><a href="privacy.html">Конфиденциальность</a></footer>
+<script>
+const byId=id=>document.getElementById(id);
+const form=byId('calc'), plant=byId('plant'), age=byId('age'), wait=byId('wait');
+const now=new Date();
+plant.value=(now.getFullYear()+(now.getMonth()>4?1:0))+'-06-01';
+const fmt=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+function compute(example){
+ const n=age.valueAsNumber+wait.valueAsNumber, end=plant.valueAsNumber;
+ byId('label').textContent=example?'Пример · дата посева':'Ориентир для посева';
+ byId('result').textContent=fmt.format(end-n*86400000);
+ byId('detail').textContent='До высадки '+fmt.format(end)+' отводим '+age.value+' + '+wait.value+' = '+n+' дн.';
+}
+form.addEventListener('input',()=>{byId('label').textContent='Уточните даты';byId('result').textContent='';byId('detail').textContent='Нажмите «Рассчитать дату посева».'});
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.checkValidity())return;compute(false);byId('answer').focus()});
+compute(true);
+</script></body></html>
