@@ -60,4 +60,17 @@ function compute(example){
 form.addEventListener('input',()=>{byId('label').textContent='Уточните даты';byId('result').textContent='';byId('detail').textContent='Нажмите «Рассчитать дату посева».'});
 form.addEventListener('submit',e=>{e.preventDefault();if(!form.checkValidity())return;compute(false);byId('answer').focus()});
 compute(true);
+
+// Keep the ordinary RuStore link usable even if analytics or JavaScript fails.
+const storeLink = document.querySelector('a.go');
+function countStoreClick(event) {
+ if (!event.isTrusted || event.defaultPrevented) return;
+ if (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0) return;
+ fetch('/posev-rustore.php', {
+  method: 'POST', mode: 'same-origin', credentials: 'omit', keepalive: true,
+  referrerPolicy: 'no-referrer', headers: {'X-Posev-Event': 'rustore'}
+ }).catch(() => {});
+}
+storeLink.addEventListener('click', countStoreClick);
+storeLink.addEventListener('auxclick', countStoreClick);
 </script></body></html>
